@@ -14,9 +14,12 @@ To preview the site, open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
+## Hero video
+
+`assets/video/hero.mp4` is a 35-second, 1920×1080 composite of five Pexels clips (Pexels license, free to use), joined with crossfades and faded in and out so it loops smoothly. It has no audio. `hero-poster.jpg` shows while it loads.
+
 ## Before launch
 
-- **Hero video:** save a long, landscape Pexels clip of people doing acts of kindness as `assets/video/hero.mp4`. Until it exists, the hero shows a dark gradient.
 - **People-reached number:** set `data-count="500"` in `index.html` to the confirmed figure. 500 is a placeholder; no public figure was found.
 - **Payments:** add your checkout links to `PAYMENT_LINKS` in `js/donate.js` (for example Stripe Payment Links or PayPal). Until then the form charges nothing and shows a thank-you message.
 - **Dr. Ayna's photo:** replace the placeholder block in `about.html` (marked `TODO`) with a photo used with her permission.
