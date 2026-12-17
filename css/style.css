@@ -15,6 +15,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -204,7 +205,8 @@ p { margin: 0 0 1em; }
 
 .disclaimer { font-size: .9rem; color: var(--ink-soft); }
 
-/* Donate page */
+/* Donate section (inside LoveStream) */
+#donate { scroll-margin-top: 72px; }
 .donate-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: start; }
 .donate-form { background: var(--white); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: 0 10px 40px rgba(20,33,61,.1); }
 .freq { display: grid; grid-template-columns: 1fr 1fr; background: var(--sand); border-radius: 999px; padding: 4px; margin-bottom: 1.5rem; }

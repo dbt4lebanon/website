@@ -29,7 +29,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="lovestream.html" aria-current="page">LoveStream</a></li>
-        <li><a class="btn btn--small" href="donate.html">Donate Now</a></li>
+        <li><a class="btn btn--small" href="lovestream.html#donate">Donate Now</a></li>
       </ul>
     </nav>
   </header>
@@ -41,7 +41,7 @@
         <span class="hero-badge">LoveStream · Monthly giving</span>
         <h1>One red string.<br>Every heart it reaches.</h1>
         <p style="max-width:680px;margin:0 auto 2rem;font-size:1.25rem;opacity:.92">An old story says an invisible red thread connects the people who are meant to find each other. LoveStream is that thread, made real: a community of monthly givers whose hearts hold up the hearts of people fighting to stay alive.</p>
-        <a class="btn btn--lg" href="donate.html">Donate Now</a>
+        <a class="btn btn--lg" href="lovestream.html#donate">Donate Now</a>
       </div>
       <svg id="strings"></svg>
       <p class="strings-caption">Every monthly gift is a thread. Together, they become a lifeline.</p>
@@ -153,15 +153,79 @@
           <p class="lead">Every amount weaves you into the same red string.</p>
         </div>
         <div class="tiers">
-          <a class="card tier reveal" href="donate.html?amount=10" style="text-decoration:none"><div class="amt">$10<small>/mo</small></div><h3>Thread</h3><p>Helps keep DBT skills resources available to the community.</p></a>
-          <a class="card tier reveal" href="donate.html?amount=25" style="text-decoration:none"><div class="amt">$25<small>/mo</small></div><h3>Knot</h3><p>Helps sustain the skills groups where people learn to heal together.</p></a>
-          <a class="card tier reveal" href="donate.html?amount=50" style="text-decoration:none"><div class="amt">$50<small>/mo</small></div><h3>Lifeline</h3><p>Helps someone who couldn't otherwise afford it continue their therapy.</p></a>
-          <a class="card tier reveal" href="donate.html?amount=100" style="text-decoration:none"><div class="amt">$100<small>/mo</small></div><h3>Stream</h3><p>Helps train and support the clinicians who bring DBT to more of Lebanon.</p></a>
+          <a class="card tier reveal" href="#donate" data-amount="10" style="text-decoration:none"><div class="amt">$10<small>/mo</small></div><h3>Thread</h3><p>Helps keep DBT skills resources available to the community.</p></a>
+          <a class="card tier reveal" href="#donate" data-amount="25" style="text-decoration:none"><div class="amt">$25<small>/mo</small></div><h3>Knot</h3><p>Helps sustain the skills groups where people learn to heal together.</p></a>
+          <a class="card tier reveal" href="#donate" data-amount="50" style="text-decoration:none"><div class="amt">$50<small>/mo</small></div><h3>Lifeline</h3><p>Helps someone who couldn't otherwise afford it continue their therapy.</p></a>
+          <a class="card tier reveal" href="#donate" data-amount="100" style="text-decoration:none"><div class="amt">$100<small>/mo</small></div><h3>Stream</h3><p>Helps train and support the clinicians who bring DBT to more of Lebanon.</p></a>
         </div>
-        <div class="center reveal" style="margin-top:3rem">
-          <a class="btn btn--lg" href="donate.html">Donate Now</a>
-          <p class="disclaimer" style="margin-top:1rem">You can change or cancel your monthly gift at any time.</p>
+      </div>
+    </section>
+
+    <!-- DONATE -->
+    <section class="section section--sand" id="donate">
+      <div class="container donate-grid">
+        <div class="reveal in">
+          <span class="eyebrow">Donate Now</span>
+          <h2>Become a thread in the red string</h2>
+          <p class="lead">Your monthly gift keeps Dialectical Behavior Therapy within reach for people in Lebanon who are fighting to build a life worth living.</p>
+          <ul class="side-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Lasting change.</b> DBT teaches skills people keep for the rest of their lives.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Clinically grounded.</b> The program is affiliated with the American University of Beirut Medical Center (AUBMC).</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Steady support.</b> Monthly gifts let us plan for the long journey of therapy.</span></li>
+          </ul>
+          <blockquote class="quote" style="font-size:1.3rem">"You are doing the best you can, and you can do better." Help someone in Lebanon learn both.</blockquote>
         </div>
+
+        <form class="donate-form" id="donate-form" novalidate>
+          <div id="form-body">
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="eyebrow" style="margin-bottom:.8rem">How often?</legend>
+              <div class="freq">
+                <label><input type="radio" name="frequency" value="monthly" checked><span>Monthly ♥</span></label>
+                <label><input type="radio" name="frequency" value="once"><span>One time</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="eyebrow" style="margin-bottom:.8rem">Choose an amount (USD)</legend>
+              <div class="amounts">
+                <label><input type="radio" name="amount" value="10"><span>$10</span></label>
+                <label><input type="radio" name="amount" value="25" checked><span>$25</span></label>
+                <label><input type="radio" name="amount" value="50"><span>$50</span></label>
+                <label><input type="radio" name="amount" value="100"><span>$100</span></label>
+                <label><input type="radio" name="amount" value="250"><span>$250</span></label>
+                <label><input type="radio" name="amount" value="other"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <div class="field" id="other-wrap" hidden>
+              <label for="other-amount">Your amount (USD)</label>
+              <input id="other-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 40">
+            </div>
+
+            <div class="impact-note" id="impact-note" aria-live="polite"></div>
+
+            <div class="row2">
+              <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required></div>
+              <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field">
+              <label for="dedication">Dedicate this gift (optional)</label>
+              <input id="dedication" name="dedication" placeholder="In honor of…">
+            </div>
+            <p class="disclaimer" id="form-error" role="alert" style="color:var(--red-deep)"></p>
+            <button class="btn btn--lg" type="submit" id="submit-btn">Donate $25 monthly</button>
+            <p class="disclaimer" style="margin-top:1rem;text-align:center">Secure online payments are being set up. Submitting this form does not charge you.</p>
+          </div>
+
+          <div class="thanks" id="thanks" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-11-6.6-11-14.2C5 8.6 8 6 11.3 6c2.2 0 3.8 1.2 4.7 2.8C16.9 7.2 18.5 6 20.7 6 24 6 27 8.6 27 12.8 27 20.4 16 27 16 27z" fill="currentColor"/></svg>
+            <h2>Thank you, <span id="thanks-name"></span>.</h2>
+            <p class="lead" id="thanks-msg"></p>
+            <p class="disclaimer">Online payments are not live yet, so you have not been charged.</p>
+            <a class="btn btn--ghost" href="index.html" style="color:var(--ink)">Back to Home</a>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -186,7 +250,7 @@
           <h4>Give</h4>
           <ul>
             <li><a href="lovestream.html">LoveStream</a></li>
-            <li><a href="donate.html">Donate Now</a></li>
+            <li><a href="lovestream.html#donate">Donate Now</a></li>
           </ul>
         </div>
         <div>
@@ -205,5 +269,6 @@
 
     <script src="js/main.js"></script>
   <script src="js/lovestream.js"></script>
+  <script src="js/donate.js"></script>
 </body>
 </html>

@@ -6,8 +6,7 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the DBT com
 | --- | --- |
 | Home: what DBT is, its four skill pillars, origins, people-reached counter, AUBMC affiliation | `index.html` |
 | About Us: the community and Dr. Dinah Ayna | `about.html` |
-| LoveStream: monthly giving story with the red-string animation | `lovestream.html` |
-| Donate Now: recurring or one-time donation form | `donate.html` |
+| LoveStream: monthly giving story with the red-string animation, and the Donate Now form (`#donate`) | `lovestream.html` |
 
 To preview the site, open `index.html` in a browser, or serve the folder:
 

@@ -30,13 +30,16 @@
     250: "<b>$250</b> helps the program say \"yes\" to the next person who needs care."
   };
 
-  // Preselect an amount passed in the URL, e.g. donate.html?amount=50
-  var params = new URLSearchParams(location.search);
-  var pre = params.get("amount");
-  if (pre) {
-    var r = form.querySelector('input[name="amount"][value="' + CSS.escape(pre) + '"]');
+  function selectAmount(v) {
+    var r = form.querySelector('input[name="amount"][value="' + CSS.escape(String(v)) + '"]');
     if (r) r.checked = true;
+    var m = form.querySelector('input[name="frequency"][value="monthly"]');
+    if (m) m.checked = true;
   }
+
+  // Preselect an amount passed in the URL, e.g. lovestream.html?amount=50#donate
+  var pre = new URLSearchParams(location.search).get("amount");
+  if (pre) selectAmount(pre);
 
   function freq() { return form.querySelector('input[name="frequency"]:checked').value; }
   function amount() {
@@ -55,6 +58,14 @@
       "Every gift, whatever its size, adds a thread to the red string that holds someone up.";
     if (f === "monthly") note.innerHTML += " <br>Given monthly, it becomes steady support for the long journey of therapy.";
   }
+
+  // Tier cards on the page pick their amount in the form before scrolling to it
+  document.querySelectorAll("[data-amount]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      selectAmount(card.getAttribute("data-amount"));
+      update();
+    });
+  });
 
   form.addEventListener("change", update);
   otherInput.addEventListener("input", update);
