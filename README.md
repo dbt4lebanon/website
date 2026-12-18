@@ -22,5 +22,4 @@ python3 -m http.server 8000
 
 - **People-reached number:** set `data-count="500"` in `index.html` to the confirmed figure. 500 is a placeholder; no public figure was found.
 - **Payments:** add your checkout links to `PAYMENT_LINKS` in `js/donate.js` (for example Stripe Payment Links or PayPal). Until then the form charges nothing and shows a thank-you message.
-- **Dr. Ayna's photo:** replace the placeholder block in `about.html` (marked `TODO`) with a photo used with her permission.
 - **Review content:** the About page uses Dr. Ayna's public AUB bio and the AUBMC DBT Program page. Have her or the team confirm it before publishing.
