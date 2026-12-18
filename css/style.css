@@ -148,6 +148,8 @@ p { margin: 0 0 1em; }
 
 /* Quote */
 .quote { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.4; font-style: italic; margin: 0; }
+.quote { text-wrap: balance; }
+.quote .line { display: block; text-wrap: balance; }
 .quote-by { margin-top: 1.2rem; font-weight: 600; font-style: normal; font-family: var(--sans); font-size: 1rem; }
 
 /* Affiliation band */
