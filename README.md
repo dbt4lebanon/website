@@ -4,7 +4,7 @@ A static website (plain HTML, CSS and JavaScript, no build step) for the DBT com
 
 | Page | File |
 | --- | --- |
-| Home: what DBT is, its four skill pillars, origins, people-reached counter, AUBMC affiliation | `index.html` |
+| Home: what DBT is, its four skill pillars, origins, AUBMC affiliation | `index.html` |
 | About Us: the community and Dr. Dinah Ayna | `about.html` |
 | LoveStream: monthly giving story with the red-string animation, and the Donate Now form (`#donate`) | `lovestream.html` |
 
@@ -20,6 +20,5 @@ python3 -m http.server 8000
 
 ## Before launch
 
-- **People-reached number:** set `data-count="500"` in `index.html` to the confirmed figure. 500 is a placeholder; no public figure was found.
 - **Payments:** add your checkout links to `PAYMENT_LINKS` in `js/donate.js` (for example Stripe Payment Links or PayPal). Until then the form charges nothing and shows a thank-you message.
 - **Review content:** the About page uses Dr. Ayna's public AUB bio and the AUBMC DBT Program page. Have her or the team confirm it before publishing.
