@@ -23,11 +23,10 @@
   var err = document.getElementById("form-error");
 
   var impact = {
-    10: "<b>$10</b> helps keep DBT skills resources available to the community.",
-    25: "<b>$25</b> helps sustain the skills groups where people learn to heal together.",
-    50: "<b>$50</b> helps someone who couldn't otherwise afford it continue their therapy.",
-    100: "<b>$100</b> helps train and support the clinicians who bring DBT to more of Lebanon.",
-    250: "<b>$250</b> helps the program say \"yes\" to the next person who needs care."
+    5: "<b>$5</b> helps keep DBT skills resources available to the community.",
+    10: "<b>$10</b> helps sustain the skills groups where people learn to heal together.",
+    25: "<b>$25</b> helps someone who couldn't otherwise afford it continue their therapy.",
+    50: "<b>$50</b> helps train and support the clinicians who bring DBT to more of Lebanon."
   };
 
   function selectAmount(v) {
