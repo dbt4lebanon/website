@@ -25,8 +25,8 @@
   var impact = {
     5: "<b>$5</b> helps keep DBT skills resources available to the community.",
     10: "<b>$10</b> helps sustain the skills groups where people learn to heal together.",
-    25: "<b>$25</b> helps someone who couldn't otherwise afford it continue their therapy.",
-    50: "<b>$50</b> helps train and support the clinicians who bring DBT to more of Lebanon."
+    25: "<b>$25</b> helps someone who can't afford it stay in therapy.",
+    50: "<b>$50</b> helps train clinicians to bring DBT to more of Lebanon."
   };
 
   function selectAmount(v) {
@@ -53,9 +53,9 @@
     var a = amount();
     var f = freq();
     btn.textContent = a ? "Donate $" + a + (f === "monthly" ? " monthly" : "") : "Donate";
-    note.innerHTML = impact[a] ||
-      "Every gift, whatever its size, adds a thread to the red string that holds someone up.";
-    if (f === "monthly") note.innerHTML += " <br>Given monthly, it becomes steady support for the long journey of therapy.";
+    note.innerHTML = "<span>" + (impact[a] ||
+      "Every gift, whatever its size, adds a thread to the red string that holds someone up.") + "</span>";
+    if (f === "monthly") note.innerHTML += "<span>Given monthly, it becomes steady support for the long journey of therapy.</span>";
   }
 
   // Tier cards on the page pick their amount in the form before scrolling to it

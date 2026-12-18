@@ -235,6 +235,8 @@ p { margin: 0 0 1em; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .impact-note { background: var(--sand); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0 1.5rem; font-size: .95rem; }
 .impact-note b { color: var(--red); }
+.impact-note span { display: block; text-wrap: pretty; }
+.impact-note span + span { margin-top: .35rem; }
 .donate-form .btn { width: 100%; justify-content: center; }
 .thanks { display: none; text-align: center; padding: 2rem 0; }
 .thanks.show { display: block; }
