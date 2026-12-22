@@ -55,7 +55,6 @@
     btn.textContent = a ? "Donate $" + a + (f === "monthly" ? " monthly" : "") : "Donate";
     note.innerHTML = "<span>" + (impact[a] ||
       "Every gift, whatever its size, adds a thread to the red string that holds someone up.") + "</span>";
-    if (f === "monthly") note.innerHTML += "<span>Given monthly, it becomes steady support for the long journey of therapy.</span>";
   }
 
   // Tier cards on the page pick their amount in the form before scrolling to it
