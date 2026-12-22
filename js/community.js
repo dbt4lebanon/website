@@ -6,7 +6,7 @@
    * Paste the Web app URL from Apps Script here (Deploy > New deployment > Web app).
    * It looks like https://script.google.com/macros/s/AKfy.../exec
    */
-  var SCRIPT_URL = "";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGbMu1TXm_MCVryOg7kYkzE3sUlyiNp5dBvAi4jgRHbs1TLRY4du1oJB0YniOAR8C9/exec";
 
   var form = document.getElementById("community-form");
   if (!form) return;

@@ -21,7 +21,7 @@ python3 -m http.server 8000
 
 ## Before launch
 
-- **Community sign-ups:** follow `google-apps-script/README.md` to connect the form to the "Community" Google Sheet, then paste the web app URL into `SCRIPT_URL` in `js/community.js`.
+- **Community sign-ups:** connected. The form posts to the Apps Script web app set in `SCRIPT_URL` in `js/community.js`. See `google-apps-script/README.md` to update the script.
 
 - **Payments:** add your checkout links to `PAYMENT_LINKS` in `js/donate.js` (for example Stripe Payment Links or PayPal). Until then the form charges nothing and shows a thank-you message.
 - **Review content:** the About page uses Dr. Ayna's public AUB bio and the AUBMC DBT Program page. Have her or the team confirm it before publishing.
