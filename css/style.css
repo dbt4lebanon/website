@@ -78,7 +78,7 @@ p { margin: 0 0 1em; }
 .brand span b { color: var(--red); font-weight: 700; }
 .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-weight: 500; font-size: .98rem; }
-.nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { color: var(--red); }
+.nav-links a:not(.btn):hover, .nav-links a:not(.btn)[aria-current="page"] { color: var(--red); }
 .nav-toggle { display: none; background: none; border: 0; padding: .5rem; cursor: pointer; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
 
@@ -96,6 +96,8 @@ p { margin: 0 0 1em; }
 .btn:hover { background: var(--red-deep); border-color: var(--red-deep); transform: translateY(-1px); }
 .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
 .btn--ghost:hover { background: rgba(255,255,255,.12); border-color: currentColor; }
+.btn--outline { background: transparent; color: var(--red); }
+.btn--outline:hover, .btn--outline[aria-current="page"] { background: var(--red); color: var(--white); }
 .btn--small { padding: .55rem 1.2rem; font-size: .82rem; }
 .btn--lg { padding: 1.1rem 2.4rem; font-size: 1.05rem; }
 
@@ -247,6 +249,11 @@ p { margin: 0 0 1em; }
 .side-list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1rem; }
 .side-list li { display: flex; gap: .8rem; }
 .side-list svg { width: 22px; height: 22px; color: var(--red); flex: none; margin-top: 3px; }
+
+/* Community form */
+.consent { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; color: var(--ink-soft); margin: .5rem 0 1rem; cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--red); flex: none; }
+.donate-form button:disabled { opacity: .7; cursor: wait; }
 
 /* Footer */
 .site-footer { background: #0b1326; color: #b9c1d3; padding: 4rem 0 2rem; font-size: .95rem; }
