@@ -15,6 +15,10 @@ To preview the site, open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
+## After editing CSS or JS
+
+Run `python3 tools/cache-bust.py`. It adds a version tag to each CSS and JS link, so visitors' browsers fetch the new files instead of reusing old copies.
+
 ## Hero video
 
 `assets/video/hero.mp4` is a 35-second, 1920×1080 composite of five Pexels clips (Pexels license, free to use), joined with crossfades and faded in and out so it loops smoothly. It has no audio. `hero-poster.jpg` shows while it loads.
