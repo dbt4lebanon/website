@@ -1,4 +1,4 @@
-/* LoveStream: a row of human figures whose hearts are joined by one red string */
+/* LoveStream: a row of cardboard cutout figures whose hearts are joined by one red string */
 (function () {
   "use strict";
   var svg = document.getElementById("strings");
@@ -10,7 +10,7 @@
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "A row of people whose hearts are connected by a single red string");
+  svg.setAttribute("aria-label", "A row of cardboard cutout figures whose hearts are connected by a single red string");
 
   function el(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
@@ -19,19 +19,29 @@
     return n;
   }
 
-  // Definitions: glow for the string and hearts
+  // Definitions: glow for the string and hearts, kraft-paper texture for the cutouts
   var defs = el("defs", {}, svg);
   var glow = el("filter", { id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
   el("feGaussianBlur", { stdDeviation: "4", result: "b" }, glow);
   var merge = el("feMerge", {}, glow);
   el("feMergeNode", { in: "b" }, merge);
   el("feMergeNode", { in: "SourceGraphic" }, merge);
-  var grad = el("linearGradient", { id: "body", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-  el("stop", { offset: "0", "stop-color": "#ffffff", "stop-opacity": ".22" }, grad);
-  el("stop", { offset: "1", "stop-color": "#ffffff", "stop-opacity": ".06" }, grad);
 
-  // People: scale (height), so the row mixes adults, teens and children
+  // Fibrous cardboard: fine noise multiplied into the fill, clipped to the shape
+  var kraft = el("filter", { id: "kraft", x: "0", y: "0", width: "100%", height: "100%" }, defs);
+  el("feTurbulence", { type: "fractalNoise", baseFrequency: "0.9 0.35", numOctaves: "3", seed: "7", result: "noise" }, kraft);
+  el("feColorMatrix", { in: "noise", type: "matrix", values: "0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.2  0 0 0 0.55 0", result: "fibres" }, kraft);
+  el("feComposite", { in: "fibres", in2: "SourceGraphic", operator: "in", result: "fibresIn" }, kraft);
+  el("feBlend", { in: "fibresIn", in2: "SourceGraphic", mode: "multiply" }, kraft);
+
+  var ground = el("radialGradient", { id: "shadow" }, defs);
+  el("stop", { offset: "0", "stop-color": "#000", "stop-opacity": ".45" }, ground);
+  el("stop", { offset: "1", "stop-color": "#000", "stop-opacity": "0" }, ground);
+
+  // Cutouts: height and a slight lean for each, so the row feels hand-placed
   var scales = [1, .82, 1.06, .7, .96, 1.1, .88, 1.02, .74, .98, 1.04];
+  var tilts = [-2, 1.5, -1, 2.5, -1.5, 0.5, 2, -2.5, 1, -0.5, 1.8];
+  var tones = ["#c99a68", "#c08f5e", "#d1a575", "#bd8b5a", "#c99a68", "#c4945f"];
   var n = scales.length;
   var gap = W / (n + 1);
   var hearts = [];
@@ -47,46 +57,47 @@
       " C" + (cx + 9 * s) + " " + (cy - 11 * s) + " " + (cx + 12 * s) + " " + (cy - 1 * s) + " " + cx + " " + (cy + 7 * s) + "Z";
   }
 
+  // Rotate a point around the cutout's base, to find where its heart ends up
+  function rotate(px, py, cx, cy, deg) {
+    var r = deg * Math.PI / 180, dx = px - cx, dy = py - cy;
+    return { x: cx + dx * Math.cos(r) - dy * Math.sin(r), y: cy + dx * Math.sin(r) + dy * Math.cos(r) };
+  }
+
   scales.forEach(function (s, i) {
     var x = gap * (i + 1);
-    var h = 250 * s;            // figure height
+    var h = 240 * s;                 // cutout height
     var top = GROUND - h;
-    var headR = 21 * s;
-    var g = el("g", { class: "person" }, people);
+    var headR = 24 * s;
+    var w = 40 * s;                  // half-width of the body
+    var bodyTop = top + headR * 2 + 7 * s;
 
-    // head
-    el("circle", { cx: x, cy: top + headR, r: headR, fill: "url(#body)", stroke: "rgba(255,255,255,.4)", "stroke-width": 1.5 }, g);
-    // torso
-    var sh = top + headR * 2 + 8 * s;       // shoulder line
-    var hip = top + h * .58;
-    var w = 34 * s;
-    el("path", {
-      d: "M" + (x - w) + " " + (sh + 14 * s) +
-         " Q" + (x - w) + " " + sh + " " + (x - w + 14 * s) + " " + sh +
-         " L" + (x + w - 14 * s) + " " + sh +
-         " Q" + (x + w) + " " + sh + " " + (x + w) + " " + (sh + 14 * s) +
-         " L" + (x + w * .78) + " " + hip + " L" + (x - w * .78) + " " + hip + "Z",
-      fill: "url(#body)", stroke: "rgba(255,255,255,.4)", "stroke-width": 1.5
-    }, g);
-    // legs
-    var lw = 11 * s;
-    el("rect", { x: x - w * .62, y: hip - 2, width: lw * 1.6, height: GROUND - hip, rx: lw * .8, fill: "url(#body)", stroke: "rgba(255,255,255,.3)", "stroke-width": 1.2 }, g);
-    el("rect", { x: x + w * .62 - lw * 1.6, y: hip - 2, width: lw * 1.6, height: GROUND - hip, rx: lw * .8, fill: "url(#body)", stroke: "rgba(255,255,255,.3)", "stroke-width": 1.2 }, g);
-    // arms, angled slightly outward toward the neighbours
-    var armLen = h * .36;
-    el("path", { d: "M" + (x - w + 4) + " " + (sh + 10 * s) + " L" + (x - w - 14 * s) + " " + (sh + armLen), stroke: "rgba(255,255,255,.35)", "stroke-width": 13 * s, "stroke-linecap": "round", fill: "none" }, g);
-    el("path", { d: "M" + (x + w - 4) + " " + (sh + 10 * s) + " L" + (x + w + 14 * s) + " " + (sh + armLen), stroke: "rgba(255,255,255,.35)", "stroke-width": 13 * s, "stroke-linecap": "round", fill: "none" }, g);
+    // One abstract silhouette: a round head over an arch, flat at the bottom
+    var shape =
+      "M" + (x - w) + " " + GROUND +
+      " L" + (x - w) + " " + (bodyTop + w) +
+      " A" + w + " " + w + " 0 0 1 " + (x + w) + " " + (bodyTop + w) +
+      " L" + (x + w) + " " + GROUND + "Z" +
+      " M" + (x - headR) + " " + (top + headR) +
+      " a" + headR + " " + headR + " 0 1 0 " + (headR * 2) + " 0" +
+      " a" + headR + " " + headR + " 0 1 0 " + (-headR * 2) + " 0Z";
 
-    // heart on the chest, a little left of centre
-    var hx = x - 6 * s, hy = sh + 30 * s;
-    hearts.push({ x: hx, y: hy, s: s });
+    el("ellipse", { cx: x, cy: GROUND + 2, rx: w * 1.5, ry: 9 * s, fill: "url(#shadow)" }, people);
+    var g = el("g", { transform: "rotate(" + tilts[i] + " " + x + " " + GROUND + ")" }, people);
+    // the board's thickness, seen as a darker edge behind the face
+    el("path", { d: shape, fill: "#6e4c2c", transform: "translate(3.5 2.5)" }, g);
+    el("path", { d: shape, fill: tones[i % tones.length], filter: "url(#kraft)" }, g);
+    el("path", { d: shape, fill: "none", stroke: "#8a6239", "stroke-width": 1.2, "stroke-opacity": .7 }, g);
+
+    // where the heart sits on the chest, after the lean
+    var hp0 = rotate(x, bodyTop + w * .9, x, GROUND, tilts[i]);
+    hearts.push({ x: hp0.x, y: hp0.y, s: s });
     // drawn at the origin inside a translated group, so the heartbeat scales around its centre
-    var hg = el("g", { transform: "translate(" + hx + " " + hy + ")" }, heartLayer);
-    var hp = el("path", { d: heartPath(0, 0, 1.15 * s), fill: "#ff3b4e", filter: "url(#glow)" }, hg);
+    var hg = el("g", { transform: "translate(" + hp0.x + " " + hp0.y + ")" }, heartLayer);
+    var hp = el("path", { d: heartPath(0, 0, 1.25 * s), fill: "#e02a3c" }, hg);
     if (!reduceMotion) {
       el("animateTransform", {
         attributeName: "transform", type: "scale",
-        values: "1;1.18;1;1.1;1", dur: "1.6s", begin: (i * 0.12) + "s", repeatCount: "indefinite"
+        values: "1;1.15;1;1.08;1", dur: "1.6s", begin: (i * 0.12) + "s", repeatCount: "indefinite"
       }, hp);
     }
   });
@@ -105,7 +116,7 @@
   var str = el("path", { d: d, fill: "none", stroke: "#ff3b4e", "stroke-width": 2.6, "stroke-linecap": "round" }, stringLayer);
   // knots: a small loop around each heart
   hearts.forEach(function (h) {
-    el("circle", { cx: h.x, cy: h.y, r: 13 * h.s, fill: "none", stroke: "#ff3b4e", "stroke-width": 1.6, "stroke-opacity": .8 }, stringLayer);
+    el("circle", { cx: h.x, cy: h.y, r: 3 * h.s, fill: "#ff3b4e" }, stringLayer);
   });
 
   if (!reduceMotion) {
